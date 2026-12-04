@@ -228,7 +228,7 @@ function NavbarContent() {
         )}
       </header>
 
-      <SearchCommand open={searchOpen} onOpenChange={setSearchOpen} />
+      <SearchCommand open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

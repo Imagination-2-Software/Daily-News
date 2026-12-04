@@ -16,7 +16,8 @@ interface IndexedPost {
 
 interface Props {
   open: boolean;
-  onClose: () => void;
+  onClose?: () => void;
+  onOpenChange?: (open: boolean) => void;
 }
 
 const MAX_RESULTS = 8;
@@ -32,7 +33,7 @@ const MAX_RESULTS = 8;
 
 let cachedIndex: IndexedPost[] | null = null;
 
-export function SearchCommand({ open, onClose }: Props) {
+export function SearchCommand({ open, onClose, onOpenChange }: Props) {
   const router = useRouter();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<IndexedPost[]>([]);
@@ -113,8 +114,9 @@ export function SearchCommand({ open, onClose }: Props) {
   const shown: IndexedPost[] = query.trim() ? results : recent;
 
   const close = useCallback(() => {
-    onClose();
-  }, [onClose]);
+    onClose?.();
+    onOpenChange?.(false);
+  }, [onClose, onOpenChange]);
 
   const navigate = useCallback(
     (slug: string) => {
