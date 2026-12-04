@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ArrowRight, Calendar, User, Clock, ChevronRight } from 'lucide-react';
 import type { BlogPost } from '@/lib/blog-data';
 
@@ -26,6 +27,7 @@ export function TodaysHeadlinesSection({
   initialMain,
   posts,
 }: TodaysHeadlinesSectionProps) {
+  const router = useRouter();
   const [selectedPost, setSelectedPost] = useState<BlogPost>(initialMain);
 
   const fallbackImage =
@@ -204,7 +206,7 @@ export function TodaysHeadlinesSection({
                     // Check if clicked element was a direct action/link
                     const target = e.target as HTMLElement;
                     if (target.closest('a') || target.closest('button')) return;
-                    window.location.href = `/blog/${post.slug}`;
+                    router.push(`/blog/${post.slug}`);
                   }}
                   className={`group flex flex-col rounded-2xl border p-4 transition-all duration-300 cursor-pointer ${
                     isSelected

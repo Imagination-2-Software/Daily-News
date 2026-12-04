@@ -39,6 +39,7 @@ function NavbarContent() {
   const searchParams = useSearchParams();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
   const [dateLabel, setDateLabel] = useState<string>('');
 
   useEffect(() => {
@@ -47,7 +48,7 @@ function NavbarContent() {
 
   const currentCategory = searchParams.get('category');
 
-  const isActive = (href: string) => {
+  const isRouteActive = (href: string) => {
     if (href === '/') return pathname === '/' || pathname.startsWith('/blog');
     if (href.startsWith('/curation?category=')) {
       const targetCat = decodeURIComponent(href.split('category=')[1] || '');
@@ -56,9 +57,15 @@ function NavbarContent() {
     return pathname.startsWith(href);
   };
 
+  const isActive = (href: string) => {
+    if (pendingHref) return pendingHref === href;
+    return isRouteActive(href);
+  };
+
   useEffect(() => {
     setMobileOpen(false);
     setSearchOpen(false);
+    setPendingHref(null);
   }, [pathname, currentCategory]);
 
   useEffect(() => {
@@ -176,11 +183,16 @@ function NavbarContent() {
                 <Link
                   key={item.label}
                   href={item.href}
+                  prefetch={true}
                   aria-current={active ? 'page' : undefined}
                   onClick={(e) => {
-                    if (active) e.preventDefault();
+                    if (isRouteActive(item.href)) {
+                      e.preventDefault();
+                      return;
+                    }
+                    setPendingHref(item.href);
                   }}
-                  className={`shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition-all duration-200 ${
+                  className={`shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition-all duration-150 ${
                     active
                       ? 'bg-[#101B3F] text-white shadow-xs dark:bg-[#E63946]'
                       : 'text-[#1E293B] hover:bg-[#F7F8FC] hover:text-[#E63946] dark:text-slate-200 dark:hover:bg-slate-800'
