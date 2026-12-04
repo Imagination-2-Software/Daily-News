@@ -169,7 +169,7 @@ function NavbarContent() {
 
         {/* Sticky Category Navigation Bar */}
         <nav aria-label="Primary" className="hidden bg-white dark:bg-[#0F172A] lg:block">
-          <div className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-6 py-2 no-scrollbar">
+          <div className="mx-auto flex max-w-7xl items-center justify-start xl:justify-center gap-1.5 overflow-x-auto px-6 py-2.5 no-scrollbar scroll-smooth">
             {navItems.map((item) => {
               const active = isActive(item.href);
               return (
@@ -177,9 +177,12 @@ function NavbarContent() {
                   key={item.label}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`shrink-0 rounded-md px-3 py-1.5 text-[13px] font-semibold transition-colors ${
+                  onClick={(e) => {
+                    if (active) e.preventDefault();
+                  }}
+                  className={`shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition-all duration-200 ${
                     active
-                      ? 'bg-[#101B3F] text-white dark:bg-[#E63946]'
+                      ? 'bg-[#101B3F] text-white shadow-xs dark:bg-[#E63946]'
                       : 'text-[#1E293B] hover:bg-[#F7F8FC] hover:text-[#E63946] dark:text-slate-200 dark:hover:bg-slate-800'
                   }`}
                 >

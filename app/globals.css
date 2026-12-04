@@ -514,3 +514,12 @@
 body {
   font-family: var(--font-sans), var(--font-hindi), system-ui, -apple-system, sans-serif;
 }
+
+/* Hide scrollbar for horizontal category navigation */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
