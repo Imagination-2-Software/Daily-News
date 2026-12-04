@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Playfair_Display, JetBrains_Mono } from 'next/font/google'
+import { Inter, Playfair_Display, JetBrains_Mono, Noto_Sans_Devanagari } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SITE, siteUrl } from '@/lib/seo'
 import './globals.css'
@@ -9,6 +9,13 @@ const inter = Inter({
   variable: '--font-sans',
   display: 'swap',
   weight: ['300', '400', '500', '600', '700', '800'],
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ['devanagari'],
+  variable: '--font-hindi',
+  display: 'swap',
+  weight: ['400', '500', '600', '700', '800'],
 });
 
 const playfair = Playfair_Display({
@@ -136,7 +143,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${playfair.variable} ${jetbrainsMono.variable} bg-surface`}
+      className={`${inter.variable} ${notoDevanagari.variable} ${playfair.variable} ${jetbrainsMono.variable} bg-surface font-sans`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

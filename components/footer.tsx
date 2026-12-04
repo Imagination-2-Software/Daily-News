@@ -6,29 +6,31 @@ import { FooterNewsletter } from '@/components/footer-newsletter';
 
 const columns = [
   {
-    title: 'Journal',
+    title: 'Quick Links',
     links: [
-      { label: 'Latest', href: '/' },
-      { label: 'Topics', href: '/curation' },
-      { label: 'Analysis', href: '/perspectives' },
-      { label: 'Archive', href: '/archives' },
-    ],
-  },
-  {
-    title: 'Newsroom',
-    links: [
-      { label: 'About', href: '/about' },
-      { label: 'Daily Brief', href: '/#newsletter' },
+      { label: 'Home', href: '/' },
+      { label: 'Latest News', href: '/archives' },
+      { label: 'About Us', href: '/about' },
+      { label: 'Contact Us', href: '/contact' },
       { label: 'Submit a Tip', href: '/submit-tip' },
-      { label: 'Contact', href: '/contact' },
     ],
   },
   {
-    title: 'Legal',
+    title: 'News Categories',
+    links: [
+      { label: 'Varanasi', href: '/curation?category=Varanasi' },
+      { label: 'Politics', href: '/curation?category=Politics' },
+      { label: 'Crime', href: '/curation?category=Crime' },
+      { label: 'Education & Jobs', href: '/curation?category=Education' },
+      { label: 'Religion & Culture', href: `/curation?category=${encodeURIComponent('धर्म एवं संस्कृति')}` },
+    ],
+  },
+  {
+    title: 'Policies',
     links: [
       { label: 'Privacy Policy', href: '/privacy' },
-      { label: 'Terms of Service', href: '/terms' },
-      { label: 'Ethics Statement', href: '/ethics' },
+      { label: 'Terms and Conditions', href: '/terms' },
+      { label: 'Editorial Policy', href: '/ethics' },
     ],
   },
 ];
@@ -126,11 +128,11 @@ export function Footer() {
 
         {/* BOTTOM STRIP */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-outline-variant/40 pt-6 md:flex-row md:items-center">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-on-surface-muted">
-            © {currentYear} Banaras Bulletin (बनारस बुलेटिन) · Banaras Ki Har Baat.
+          <p className="text-[11px] font-semibold tracking-wide text-on-surface-muted">
+            © 2026 Banaras Bulletin. All Rights Reserved.
           </p>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-on-surface-muted">
-            Varanasi Local News · Independent · City Updates
+          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-on-surface-muted">
+            बनारस बुलेटिन · Banaras Ki Har Baat.
           </p>
         </div>
       </div>

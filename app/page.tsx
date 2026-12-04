@@ -1,42 +1,42 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Clock } from 'lucide-react';
 import { Navbar } from '@/components/navbar';
+import { BreakingNewsTicker } from '@/components/breaking-news-ticker';
 import { Footer } from '@/components/footer';
 import { FooterNewsletter } from '@/components/footer-newsletter';
 import { TodaysHeadlinesSection } from '@/components/todays-headlines-section';
-import { getAllPosts } from '@/lib/blog-data';
+import { LatestNewsFeed } from '@/components/latest-news-feed';
+import { getAllPosts, type BlogPost } from '@/lib/blog-data';
 import { siteJsonLd } from '@/lib/seo';
 
-const CATEGORIES = [
-  'Security Research',
-  'Threats',
-  'How-To',
-  'Compliance',
+const NEWS_CATEGORIES = [
+  { key: 'Varanasi', label: 'Varanasi City News', match: ['Varanasi', 'काशी', 'वाराणसी'] },
+  { key: 'Politics', label: 'Politics', match: ['Politics', 'राजनीति'] },
+  { key: 'Crime', label: 'Crime', match: ['Crime', 'अपराध'] },
+  { key: 'Education', label: 'Education', match: ['Education', 'शिक्षा'] },
+  { key: 'Jobs', label: 'Government Jobs', match: ['Jobs', 'Government Jobs', 'रोजगार'] },
+  { key: 'Business', label: 'Business', match: ['Business', 'व्यापार'] },
+  { key: 'धर्म एवं संस्कृति', label: 'Religion & Culture', match: ['धर्म एवं संस्कृति', 'Religion', 'Culture'] },
+  { key: 'Sports', label: 'Sports', match: ['Sports', 'खेल'] },
+  { key: 'Entertainment', label: 'Entertainment', match: ['Entertainment', 'मनोरंजन'] },
 ] as const;
 
-const CATEGORY_DESC: Record<(typeof CATEGORIES)[number], string> = {
-  'Security Research':
-    "Deep analysis of emerging threats, techniques, and tooling from the defender's bench.",
-  Threats:
-    'Breaking coverage of active attacks, malware families, and APT campaigns in the wild.',
-  'How-To':
-    'Practical walkthroughs for hardening systems, detection engineering, and response.',
-  Compliance:
-    'Policy, frameworks, and regulatory guidance for security and GRC teams.',
-};
-
-// Uniform overlay pill style for images (Duration-style: white pill, dark text)
-const OVERLAY_PILL =
-  'inline-flex rounded-full bg-white/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-on-bg shadow-ambient-sm';
-
-// Upper-case "MMM D, YYYY" meta — matches the "AUG 30, 2025" style
 function formatMeta(date: string): string {
   const parsed = new Date(date);
   if (Number.isNaN(parsed.getTime())) return date.toUpperCase();
   return parsed
-    .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    .toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })
     .toUpperCase();
+}
+
+function matchCategory(post: BlogPost, matchers: readonly string[]): boolean {
+  const cat = post.category.toLowerCase();
+  const tags = (post.tags || []).map((t) => t.toLowerCase());
+  return matchers.some((m) => {
+    const ml = m.toLowerCase();
+    return cat.includes(ml) || tags.some((t) => t.includes(ml));
+  });
 }
 
 export const revalidate = 300;
@@ -44,37 +44,14 @@ export const revalidate = 300;
 export default async function Home() {
   const all = await getAllPosts();
   const featured = all[0];
-
-  // Distribute posts across sections without reuse where possible.
-  // heroTeasers: 3 small strip cards above the cover
-  // highlightMain: first card of "Today's highlight"
-  // highlightSide: 3 stacked cards next to highlightMain
-  // latest: up to 6 cards in the bottom grid
-  // Post distribution — robust to any archive size. Each section pulls from
-  // what's left; sections with too few posts collapse gracefully.
-  const heroTeasers = all.slice(1, 4);
-  const highlightMain = all[4] ?? null;
-  const highlightSide = all.slice(5, 8);
-  // Latest grid wants 6. If we don't have 14+ posts, widen the window so the
-  // grid fills (acceptable overlap with side cards since they're visually
-  // distinct sections).
-  const latest =
-    all.length >= 14
-      ? all.slice(8, 14)
-      : all.slice(Math.max(1, all.length - 6));
-  const showHighlight = !!highlightMain;
-
-  // A representative cover image per category so "Browse by topic" has visuals
-  // without introducing new assets.
-  const categoryCards = CATEGORIES.map((cat) => {
-    const match = all.find((p) => p.category === cat);
-    return {
-      cat,
-      image: match?.coverImage ?? featured.coverImage,
-    };
-  });
+  const sideHeroPosts = all.slice(1, 4);
 
   const jsonLd = siteJsonLd();
+
+  const popularCategoryLinks = NEWS_CATEGORIES.map((c) => ({
+    label: c.label,
+    href: `/curation?category=${encodeURIComponent(c.key)}`,
+  }));
 
   return (
     <div className="min-h-screen bg-surface">
@@ -83,211 +60,206 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navbar />
+      <BreakingNewsTicker posts={all} />
 
       <main id="main">
         {/* ===========================================================
-            HERO — 3-teaser strip + large featured cover with overlay
+            HERO — 1 large featured card (left) + 3 smaller cards (right)
             =========================================================== */}
-        <section className="px-6 pt-10 md:pt-14">
-          <div className="mx-auto max-w-7xl">
-            {heroTeasers.length > 0 && (
-              <ol className="grid grid-cols-1 divide-y divide-outline-variant md:grid-cols-3 md:divide-x md:divide-y-0">
-                {heroTeasers.map((post) => (
-                  <li
-                    key={post.slug}
-                    className="py-5 md:px-6 md:py-2 first:md:pl-0 last:md:pr-0"
-                  >
-                    <Link href={`/blog/${post.slug}`} className="group flex items-start gap-4">
-                      <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-md bg-surface-container">
+        {featured && (
+          <section className="px-6 pt-8 md:pt-10" aria-label="Featured News">
+            <div className="mx-auto max-w-7xl">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                {/* Large Featured Card */}
+                <Link
+                  href={`/blog/${featured.slug}`}
+                  className="group relative flex min-h-[360px] flex-col justify-end overflow-hidden rounded-2xl bg-[#101B3F] shadow-md lg:col-span-7 lg:min-h-[460px]"
+                  aria-label={`Read: ${featured.title}`}
+                >
+                  <Image
+                    src={featured.coverImage}
+                    alt={featured.title}
+                    fill
+                    sizes="(min-width:1024px) 58vw, 100vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    priority
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#0A1128]/95 via-[#0A1128]/50 to-transparent"
+                  />
+                  <span className="absolute left-5 top-5 inline-flex rounded-full bg-[#E63946] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
+                    {featured.category}
+                  </span>
+                  <div className="relative z-10 p-6 md:p-8">
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80">
+                      <span>{formatMeta(featured.date)}</span>
+                      <span>·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        {featured.readTime} min read
+                      </span>
+                    </div>
+                    <h1 className="mt-2.5 text-2xl font-extrabold leading-tight tracking-tight text-white md:text-[2rem]">
+                      {featured.title}
+                    </h1>
+                    <p className="mt-2.5 line-clamp-2 max-w-2xl text-sm leading-relaxed text-white/85">
+                      {featured.excerpt}
+                    </p>
+                  </div>
+                </Link>
+
+                {/* 3 Smaller News Cards on the Right */}
+                <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+                  {sideHeroPosts.map((post) => (
+                    <Link
+                      key={post.slug}
+                      href={`/blog/${post.slug}`}
+                      className="group flex flex-1 items-center gap-4 rounded-xl border border-outline-variant bg-surface-lowest p-3.5 shadow-xs transition-all hover:border-[#E63946]/50 hover:shadow-md"
+                    >
+                      <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-lg bg-surface-container sm:h-28 sm:w-36">
                         <Image
                           src={post.coverImage}
-                          alt=""
+                          alt={post.title}
                           fill
-                          sizes="112px"
+                          sizes="144px"
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                         />
+                        <span className="absolute left-2 top-2 rounded bg-[#101B3F]/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                          {post.category}
+                        </span>
                       </div>
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-on-surface-muted">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-on-surface-muted">
                           {formatMeta(post.date)} · {post.readTime} min read
                         </p>
-                        <h3 className="mt-1.5 line-clamp-2 text-[15px] font-bold leading-snug tracking-[-0.015em] text-on-bg transition-colors group-hover:text-primary">
+                        <h2 className="mt-1 line-clamp-2 text-[15px] font-bold leading-snug text-on-bg transition-colors group-hover:text-[#E63946]">
                           {post.title}
-                        </h3>
+                        </h2>
+                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-on-surface-variant">
+                          {post.excerpt}
+                        </p>
                       </div>
                     </Link>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </div>
-        </section>
-
-        {/* Featured cover — magazine-style with overlay title */}
-        <section className="px-6 pt-8 md:pt-10">
-          <div className="mx-auto max-w-7xl">
-            <Link
-              href={`/blog/${featured.slug}`}
-              className="group relative block aspect-[16/9] w-full overflow-hidden rounded-xl bg-surface-container md:aspect-[16/8]"
-              aria-label={`Read: ${featured.title}`}
-            >
-              <Image
-                src={featured.coverImage}
-                alt={featured.title}
-                fill
-                sizes="(min-width:1280px) 80rem, 100vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                priority
-              />
-              {/* Bottom gradient for overlay-text legibility */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/75 via-black/40 to-transparent"
-              />
-              <span className={`absolute left-6 top-6 ${OVERLAY_PILL}`}>
-                {featured.category}
-              </span>
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-10">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">
-                  {formatMeta(featured.date)} / POST BY {featured.author.toUpperCase()}
-                </p>
-                <h1 className="mt-3 max-w-3xl text-[clamp(1.5rem,3.2vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.028em] text-white">
-                  {featured.title}
-                </h1>
+                  ))}
+                </div>
               </div>
-            </Link>
-          </div>
-        </section>
-
-        {/* ===========================================================
-            TODAY'S HEADLINES — Centralized all-news interactive hub
-            =========================================================== */}
-        {all.length > 0 && (
-          <TodaysHeadlinesSection
-            initialMain={all[0]}
-            posts={all}
-          />
+            </div>
+          </section>
         )}
 
         {/* ===========================================================
-            BROWSE BY TOPIC — 4 category cards
+            TODAY'S HEADLINES — Preserved existing section
             =========================================================== */}
-        <section className="px-6 pt-24">
-          <div className="mx-auto max-w-7xl">
-            <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] text-on-bg md:text-[2.5rem]">
-              Browse by topic
-            </h2>
+        {all.length > 0 && (
+          <TodaysHeadlinesSection initialMain={all[0]} posts={all} />
+        )}
 
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {categoryCards.map(({ cat, image }) => (
-                <Link
-                  key={cat}
-                  href={`/curation?category=${encodeURIComponent(cat)}`}
-                  className="group flex flex-col items-center rounded-xl border border-outline-variant bg-surface-lowest p-8 text-center transition-all hover:border-primary/40 hover:shadow-ambient-sm"
-                >
-                  <div className="relative mb-5 h-28 w-28 overflow-hidden rounded-lg bg-surface-container">
-                    <Image src={image} alt="" fill sizes="112px" className="object-cover" />
+        {/* ===========================================================
+            LATEST NEWS FEED + TRENDING & POPULAR SIDEBAR
+            =========================================================== */}
+        <LatestNewsFeed
+          posts={all}
+          trendingPosts={all.slice(0, 5)}
+          categories={popularCategoryLinks}
+        />
+
+        {/* ===========================================================
+            CATEGORY-BASED NEWS SECTIONS
+            =========================================================== */}
+        <section className="px-6 pt-20" aria-label="Category News">
+          <div className="mx-auto max-w-7xl space-y-14">
+            {NEWS_CATEGORIES.map((cat) => {
+              const catPosts = all.filter((p) => matchCategory(p, cat.match)).slice(0, 3);
+              return (
+                <div key={cat.key}>
+                  <div className="flex items-baseline justify-between border-b-2 border-[#101B3F]/15 pb-3">
+                    <h2 className="text-xl font-extrabold tracking-tight text-on-bg md:text-2xl">
+                      <span className="mr-2 inline-block h-4 w-1.5 rounded-full bg-[#E63946] align-middle" />
+                      {cat.label}
+                    </h2>
+                    <Link
+                      href={`/curation?category=${encodeURIComponent(cat.key)}`}
+                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#101B3F] transition-colors hover:text-[#E63946] dark:text-slate-200"
+                    >
+                      View All
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
                   </div>
-                  <h3 className="text-lg font-bold tracking-[-0.015em] text-on-bg transition-colors group-hover:text-primary">
-                    {cat}
-                  </h3>
-                  <p className="mt-2 line-clamp-3 min-h-[3.75rem] text-[13px] leading-relaxed text-on-surface-variant">
-                    {CATEGORY_DESC[cat]}
-                  </p>
-                </Link>
-              ))}
-            </div>
+
+                  {catPosts.length === 0 ? (
+                    <div className="mt-5 rounded-xl border border-dashed border-outline-variant bg-surface-lowest p-6 text-center text-sm text-on-surface-muted">
+                      No published articles in {cat.label} yet. Check back soon for Varanasi updates.
+                    </div>
+                  ) : (
+                    <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                      {catPosts.map((post) => (
+                        <Link
+                          key={post.slug}
+                          href={`/blog/${post.slug}`}
+                          className="group flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest shadow-xs transition-all hover:border-[#E63946]/50 hover:shadow-md"
+                        >
+                          <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-container">
+                            <Image
+                              src={post.coverImage}
+                              alt={post.title}
+                              fill
+                              sizes="(min-width:1024px) 33vw, 100vw"
+                              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                            <span className="absolute left-3 top-3 rounded-full bg-[#101B3F]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                              {post.category}
+                            </span>
+                          </div>
+                          <div className="flex flex-1 flex-col p-4">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-on-surface-muted">
+                              {formatMeta(post.date)} · {post.readTime} min read
+                            </p>
+                            <h3 className="mt-2 line-clamp-2 text-lg font-bold leading-snug text-on-bg transition-colors group-hover:text-[#E63946]">
+                              {post.title}
+                            </h3>
+                            <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-on-surface-variant">
+                              {post.excerpt}
+                            </p>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
 
         {/* ===========================================================
-            LATEST POSTS — 3-column grid with overlay pill + View All
+            NEWSLETTER CTA
             =========================================================== */}
-        <section className="px-6 pt-24">
-          <div className="mx-auto max-w-7xl">
-            <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] text-on-bg md:text-[2.5rem]">
-              Latest posts
-            </h2>
-
-            <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {latest.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="group flex flex-col"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-surface-container">
-                    <Image
-                      src={post.coverImage}
-                      alt=""
-                      fill
-                      sizes="(min-width:1024px) 33vw, 100vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                    <span className={`absolute left-4 top-4 ${OVERLAY_PILL}`}>
-                      {post.category}
-                    </span>
-                  </div>
-                  <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-on-surface-muted">
-                    {formatMeta(post.date)} · {post.readTime} min read · {post.category}
-                  </p>
-                  <h3 className="mt-2 line-clamp-2 text-xl font-bold leading-snug tracking-[-0.02em] text-on-bg transition-colors group-hover:text-primary">
-                    {post.title}
-                  </h3>
-                  <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-on-surface-variant">
-                    {post.excerpt}
-                  </p>
-                </Link>
-              ))}
-            </div>
-
-            <div className="mt-12">
-              <Link
-                href="/archives"
-                className="cta-primary inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm"
-              >
-                View All
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ===========================================================
-            NEWSLETTER CTA — split layout, blue accent border
-            =========================================================== */}
-        <section className="px-6 pb-24 pt-24">
+        <section className="px-6 pb-20 pt-20">
           <div className="mx-auto max-w-7xl">
             <div
               id="newsletter"
-              className="relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-lowest p-8 md:p-12"
+              className="relative overflow-hidden rounded-2xl border border-outline-variant bg-gradient-to-br from-[#101B3F] via-[#152454] to-[#1E293B] p-8 text-white shadow-md md:p-12"
             >
-              {/* Thin blue accent bar on the left — our tertiary */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-y-0 left-0 w-1 bg-tertiary"
-              />
-
               <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:items-center">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-tertiary">
-                    Daily brief · 06:00
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E63946]">
+                    Banaras Bulletin · Daily Brief
                   </p>
-                  <h2 className="mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-on-bg md:text-[2.5rem]">
-                    Subscribe now to stay updated with the daily brief
+                  <h2 className="mt-3 text-[1.75rem] font-extrabold leading-tight tracking-tight text-white md:text-[2.25rem]">
+                    Banaras Ki Har Baat — Straight to your inbox
                   </h2>
-                  <p className="mt-5 max-w-md text-[15px] leading-relaxed text-on-surface-variant">
-                    Tomorrow&rsquo;s editorial in your inbox — daily threat
-                    analysis, defender playbooks, and compliance updates. No
-                    vendor marketing.
+                  <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/80">
+                    Get daily Varanasi city updates, politics, education, culture, and breaking
+                    local stories every morning.
                   </p>
                 </div>
                 <div className="md:justify-self-end">
-                  <div className="w-full md:max-w-md">
+                  <div className="w-full rounded-xl bg-white p-5 text-[#1E293B] md:max-w-md">
                     <FooterNewsletter />
-                    <p className="mt-4 text-[11px] leading-relaxed text-on-surface-muted">
+                    <p className="mt-3 text-[11px] leading-relaxed text-[#64748B]">
                       By subscribing, you agree to our{' '}
-                      <Link href="/about" className="text-tertiary underline-offset-2 hover:underline">
+                      <Link href="/privacy" className="font-semibold text-[#101B3F] underline">
                         privacy policy
                       </Link>
                       . One-click unsubscribe in every email.

@@ -98,6 +98,9 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const allPosts = await getAllPosts();
+  const currentIndex = allPosts.findIndex((p) => p.slug === post.slug);
+  const prevPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
+  const nextPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
   const related = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   // Decide whether to reserve a TOC column on the server — avoids an empty
@@ -366,6 +369,43 @@ export default async function BlogPostPage({
                 </div>
               </div>
             </aside>
+
+            {/* PREVIOUS / NEXT ARTICLE NAVIGATION */}
+            {(prevPost || nextPost) && (
+              <nav
+                aria-label="Article navigation"
+                className="mt-12 grid grid-cols-1 gap-4 border-t border-outline-variant pt-8 sm:grid-cols-2"
+              >
+                {prevPost ? (
+                  <Link
+                    href={`/blog/${prevPost.slug}`}
+                    className="group flex flex-col rounded-xl border border-outline-variant bg-surface-lowest p-4 transition-colors hover:border-[#E63946]"
+                  >
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-on-surface-muted">
+                      ← Previous Article
+                    </span>
+                    <span className="mt-1 line-clamp-2 text-sm font-bold text-on-bg group-hover:text-[#E63946]">
+                      {prevPost.title}
+                    </span>
+                  </Link>
+                ) : (
+                  <div />
+                )}
+                {nextPost && (
+                  <Link
+                    href={`/blog/${nextPost.slug}`}
+                    className="group flex flex-col rounded-xl border border-outline-variant bg-surface-lowest p-4 text-right transition-colors hover:border-[#E63946]"
+                  >
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-on-surface-muted">
+                      Next Article →
+                    </span>
+                    <span className="mt-1 line-clamp-2 text-sm font-bold text-on-bg group-hover:text-[#E63946]">
+                      {nextPost.title}
+                    </span>
+                  </Link>
+                )}
+              </nav>
+            )}
 
             {/* NEWSLETTER — end-of-article (highest-converting placement) */}
             <div className="mt-12">

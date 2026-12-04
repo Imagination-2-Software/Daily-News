@@ -8,37 +8,37 @@
    Reference: Lumière-style magazine layout
    ============================================================ */
 :root {
-  /* PRIMARY TIER — deep + bright orange */
-  --primary: #9d4300;                  /* deep burnt orange — CTAs, logo, bold accents */
-  --primary-hover: #7a3300;
-  --primary-container: #f97316;        /* brighter orange — secondary accents */
+  /* PRIMARY TIER — Deep Navy Blue (#101B3F) & News Red (#E63946) */
+  --primary: #101b3f;
+  --primary-hover: #0a122b;
+  --primary-container: #e63946;
   --on-primary: #ffffff;
-  --on-primary-container: #4b1f00;
+  --on-primary-container: #ffffff;
 
-  /* NEUTRAL / SURFACE TIERS — clean white + slate grays */
-  --surface: #ffffff;                  /* pure white canvas */
+  /* NEUTRAL / SURFACE TIERS — #F7F8FC background + #FFFFFF cards */
+  --surface: #f7f8fc;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #f8fafc;    /* slate-50 — subtle lift */
-  --surface-container: #f1f5f9;        /* slate-100 — card default */
-  --surface-container-high: #e2e8f0;   /* slate-200 — nested */
+  --surface-container-low: #f8fafc;
+  --surface-container: #eef1f8;
+  --surface-container-high: #e2e8f0;
   --surface-container-highest: #cbd5e1;
 
   /* ON-SURFACE */
-  --on-background: #0f172a;             /* slate-900 */
-  --on-surface: #0f172a;
-  --on-surface-variant: #475569;        /* slate-600 */
-  --on-surface-muted: #94a3b8;          /* slate-400 */
+  --on-background: #1e293b;
+  --on-surface: #1e293b;
+  --on-surface-variant: #475569;
+  --on-surface-muted: #64748b;
 
   /* OUTLINE */
-  --outline: #94a3b8;                   /* slate-400 */
-  --outline-variant: #e2e8f0;           /* slate-200 */
+  --outline: #94a3b8;
+  --outline-variant: #e2e8f0;
 
-  /* TERTIARY TIER — blue (counterpoint to orange) */
-  --tertiary: #2563eb;                  /* blue-600 — inline links, info */
-  --tertiary-hover: #1d4ed8;            /* blue-700 */
-  --tertiary-container: #dbeafe;        /* blue-100 — soft badges */
+  /* TERTIARY TIER — News Red (#E63946) */
+  --tertiary: #e63946;
+  --tertiary-hover: #c81e2b;
+  --tertiary-container: #fee2e2;
   --on-tertiary: #ffffff;
-  --on-tertiary-container: #1e3a8a;
+  --on-tertiary-container: #991b1b;
 
   /* STATE */
   --success: #16a34a;
@@ -488,4 +488,29 @@
       opacity: 1 !important;
     }
   }
+}
+
+/* Breaking news ticker smooth scroll */
+@keyframes bb-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-bb-ticker {
+  display: flex;
+  width: max-content;
+  animation: bb-ticker 38s linear infinite;
+}
+
+.animate-bb-ticker:hover,
+.animate-bb-ticker:focus-within {
+  animation-play-state: paused;
+}
+
+body {
+  font-family: var(--font-sans), var(--font-hindi), system-ui, -apple-system, sans-serif;
 }
