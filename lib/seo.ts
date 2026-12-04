@@ -18,17 +18,16 @@ import type { BlogPost } from '@/lib/blog-data';
 const FALLBACK_URL = 'http://localhost:3000';
 
 export const SITE = {
-  name: 'Infocus-IT',
-  tagline: 'Cybersecurity editorial for working defenders.',
+  name: 'Banaras Bulletin',
+  hindiName: 'बनारस बुलेटिन',
+  tagline: 'Banaras Ki Har Baat.',
   description:
-    'Independent cybersecurity editorial featuring daily in-depth analysis of emerging threats, security research, and defender-first practical guidance. No vendor marketing.',
-  author: 'Infocus-IT Team',
-  locale: 'en_US',
-  twitterHandle: '@infocusit',
-  // 400x400 square logo for Organization schema. If you add a real hosted
-  // logo PNG, update this URL.
-  logoPath: '/icon-light-32x32.png',
-  rssTitle: 'Infocus-IT · Daily Editorial',
+    'Banaras Bulletin (बनारस बुलेटिन) — Banaras Ki Har Baat. Varanasi’s trusted newsroom covering local politics, education, crime, business, culture, religion, traffic, sports, and city updates.',
+  author: 'Banaras Bulletin Editorial',
+  locale: 'en_IN',
+  twitterHandle: '@banarasbulletin',
+  logoPath: '/icon.svg',
+  rssTitle: 'Banaras Bulletin · Banaras Ki Har Baat.',
 } as const;
 
 export function siteUrl(): string {

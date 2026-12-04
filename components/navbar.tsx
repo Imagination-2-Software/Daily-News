@@ -77,20 +77,28 @@ export function Navbar() {
         className="relative z-40 border-b border-outline-variant bg-surface"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
-          {/* Brand — clean Inter wordmark, no serif, no italic */}
+          {/* Brand — Banaras Bulletin (Navy Blue, Red & White) */}
           <Link
             href="/"
-            className="flex items-center gap-2 focus:outline-none"
-            aria-label="Infocus-IT home"
+            className="flex items-center gap-2.5 focus:outline-none group"
+            aria-label="Banaras Bulletin home"
           >
             <span
               aria-hidden="true"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-primary text-[11px] font-bold text-white"
+              className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#0F172A] shadow-sm ring-1 ring-[#0F172A]/10"
             >
-              iF
+              <span className="text-[14px] font-black tracking-tighter text-white">
+                BB
+              </span>
+              <span className="absolute inset-x-0 bottom-0 h-1 bg-[#DC2626]" />
             </span>
-            <span className="text-[17px] font-bold tracking-[-0.02em] text-on-bg">
-              Infocus-<span className="text-primary">IT</span>
+            <span className="flex flex-col leading-none">
+              <span className="text-[17px] font-black tracking-[-0.02em] text-[#0F172A] dark:text-white">
+                BANARAS <span className="text-[#DC2626]">BULLETIN</span>
+              </span>
+              <span className="mt-0.5 text-[10px] font-semibold tracking-wide text-on-surface-muted">
+                बनारस बुलेटिन · Banaras Ki Har Baat.
+              </span>
             </span>
           </Link>
 
