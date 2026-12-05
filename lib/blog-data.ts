@@ -39,7 +39,7 @@ export const staticBlogPosts: BlogPost[] = [
     author: 'Banaras Bulletin Desk',
     date: 'December 5, 2026',
     readTime: 6,
-    coverImage: '/images/kashi-varanasi-aarti-ghats.jpg',
+    coverImage: '/images/iit-bhu-campus.jpg',
     tags: [
       'IIT BHU Placement 2026',
       'IIT BHU placement news',
@@ -67,6 +67,11 @@ export const staticBlogPosts: BlogPost[] = [
     <h2>वाराणसी में IIT-BHU प्लेसमेंट 2026-27 की तेज शुरुआत</h2>
     <p><strong>वाराणसी, उत्तर प्रदेश:</strong> भारतीय प्रौद्योगिकी संस्थान (IIT-BHU) वाराणसी में शैक्षणिक सत्र 2026-27 के कैंपस प्लेसमेंट ने नया कीर्तिमान स्थापित किया है। द टाइम्स ऑफ इंडिया की 4 दिसंबर 2026 की रिपोर्ट के अनुसार, प्लेसमेंट ड्राइव के महज तीन दिनों के भीतर ही संस्थान ने <strong>1,006 फुल-टाइम जॉब ऑफर</strong> का आंकड़ा पार कर लिया है।</p>
     <p>यह उपलब्धि इसलिए भी खास है क्योंकि पिछले प्लेसमेंट सत्र में संस्थान ने 1,000 ऑफर का आंकड़ा पांचवें दिन छुआ था, जबकि इस बार तीसरे दिन ही यह लक्ष्य हासिल हो गया।</p>
+
+    <figure>
+      <img src="/images/iit-bhu-campus.jpg" alt="IIT (BHU) Varanasi campus – placement news 2026" title="IIT (BHU) Varanasi Campus" loading="lazy" />
+      <figcaption>IIT (BHU) वाराणसी परिसर। (फोटो: Wikimedia Commons)</figcaption>
+    </figure>
 
     <h2>तीसरे दिन का प्रदर्शन और प्रमुख कंपनियां</h2>
     <p>प्लेसमेंट के तीसरे दिन कुल <strong>28 कंपनियों</strong> ने भर्ती प्रक्रिया में हिस्सा लिया और <strong>249 नए जॉब ऑफर</strong> जारी किए। अब तक पूरे प्लेसमेंट अभियान में कुल <strong>197 कंपनी प्रोफाइल्स</strong> शामिल हो चुकी हैं।</p>
