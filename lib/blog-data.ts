@@ -32,7 +32,7 @@ function rowToPost(row: PostRow): BlogPost {
 export const staticBlogPosts: BlogPost[] = [
   {
     slug: 'iit-bhu-placement-2026-1006-job-offers-three-days',
-    title: 'IIT-BHU में प्लेसमेंट का रिकॉर्ड, तीसरे दिन ही 1,006 जॉब ऑफर; औसत पैकेज ₹27.60 लाख',
+    title: 'IIT-BHU में प्लेसमेंट का रिकॉर्ड, तीन दिनों में 1,000 से ज्यादा जॉब ऑफर',
     excerpt:
       'IIT-BHU Placement 2026-27 में तीसरे दिन तक 1,006 फुल-टाइम जॉब ऑफर दर्ज हुए। जानिए 307 PPO, 503 इंटर्नशिप ऑफर और औसत पैकेज की पूरी जानकारी।',
     category: 'Education',
