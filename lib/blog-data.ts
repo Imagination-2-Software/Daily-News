@@ -31,6 +31,125 @@ function rowToPost(row: PostRow): BlogPost {
 
 export const staticBlogPosts: BlogPost[] = [
   {
+    slug: 'iit-bhu-placement-2026-1006-job-offers-three-days',
+    title: 'IIT-BHU में प्लेसमेंट का रिकॉर्ड, तीसरे दिन ही 1,006 जॉब ऑफर; औसत पैकेज ₹27.60 लाख',
+    excerpt:
+      'IIT-BHU Placement 2026-27 में तीसरे दिन तक 1,006 फुल-टाइम जॉब ऑफर दर्ज हुए। जानिए 307 PPO, 503 इंटर्नशिप ऑफर और औसत पैकेज की पूरी जानकारी।',
+    category: 'Education',
+    author: 'Banaras Bulletin Desk',
+    date: 'December 5, 2026',
+    readTime: 6,
+    coverImage: '/images/kashi-varanasi-aarti-ghats.jpg',
+    tags: [
+      'IIT BHU Placement 2026',
+      'IIT BHU placement news',
+      'IIT BHU job offers',
+      'IIT BHU average package',
+      'IIT BHU campus placement 2026',
+      'Varanasi education news',
+      'IIT BHU PPO',
+      'IIT BHU internship offers',
+      'Varanasi',
+      'Education',
+    ],
+    content: `
+    <div class="news-stat-box">
+      <p style="margin: 0; font-weight: 700; font-size: 1.1rem; color: var(--primary);">मुख्य बिंदु (Key Highlights):</p>
+      <ul style="margin: 0.75rem 0 0 0; padding-left: 1.25rem; line-height: 1.8;">
+        <li><strong>कुल फुल-टाइम जॉब ऑफर:</strong> 1,006 (इसमें 307 प्री-प्लेसमेंट ऑफर यानी PPO शामिल हैं)</li>
+        <li><strong>तीसरे दिन के ऑफर:</strong> 249 जॉब ऑफर (28 कंपनियों की भागीदारी)</li>
+        <li><strong>औसत वार्षिक पैकेज:</strong> ₹27.60 लाख | <strong>मीडियन पैकेज:</strong> ₹22 लाख</li>
+        <li><strong>पेड इंटर्नशिप ऑफर:</strong> प्री-फाइनल ईयर छात्रों के लिए 503 (फुल-टाइम ऑफर से अलग)</li>
+        <li><strong>कुल कंपनी प्रोफाइल्स:</strong> 197 प्रोफाइल्स ने प्लेसमेंट ड्राइव में भाग लिया</li>
+      </ul>
+    </div>
+
+    <h2>वाराणसी में IIT-BHU प्लेसमेंट 2026-27 की तेज शुरुआत</h2>
+    <p><strong>वाराणसी, उत्तर प्रदेश:</strong> भारतीय प्रौद्योगिकी संस्थान (IIT-BHU) वाराणसी में शैक्षणिक सत्र 2026-27 के कैंपस प्लेसमेंट ने नया कीर्तिमान स्थापित किया है। द टाइम्स ऑफ इंडिया की 4 दिसंबर 2026 की रिपोर्ट के अनुसार, प्लेसमेंट ड्राइव के महज तीन दिनों के भीतर ही संस्थान ने <strong>1,006 फुल-टाइम जॉब ऑफर</strong> का आंकड़ा पार कर लिया है।</p>
+    <p>यह उपलब्धि इसलिए भी खास है क्योंकि पिछले प्लेसमेंट सत्र में संस्थान ने 1,000 ऑफर का आंकड़ा पांचवें दिन छुआ था, जबकि इस बार तीसरे दिन ही यह लक्ष्य हासिल हो गया।</p>
+
+    <h2>तीसरे दिन का प्रदर्शन और प्रमुख कंपनियां</h2>
+    <p>प्लेसमेंट के तीसरे दिन कुल <strong>28 कंपनियों</strong> ने भर्ती प्रक्रिया में हिस्सा लिया और <strong>249 नए जॉब ऑफर</strong> जारी किए। अब तक पूरे प्लेसमेंट अभियान में कुल <strong>197 कंपनी प्रोफाइल्स</strong> शामिल हो चुकी हैं।</p>
+    <p>रिपोर्ट के अनुसार तीसरे दिन भर्ती करने वाली प्रमुख कंपनियों में <strong>Aspect Ratio, Nexus One, OneByZero, Shadowfax, Cognizant, Futures First, Kuku FM, Tiger Analytics, XL Analytics, PharmaACE, Hero MotoCorp, Reliance Industries Limited, Tata Motors, Axtria, L&amp;T Finance, ArcelorMittal, ICICI</strong> और <strong>upGrad</strong> शामिल रहीं।</p>
+
+    <h2>307 PPO और 1,006 ऑफर का सही अंतर समझें</h2>
+    <p>उपलब्ध आंकड़ों के अनुसार, कुल <strong>1,006 फुल-टाइम प्लेसमेंट ऑफर</strong> में <strong>307 प्री-प्लेसमेंट ऑफर (PPO)</strong> भी शामिल हैं। यहां यह स्पष्ट करना आवश्यक है कि 1,006 का आंकड़ा कुल प्राप्त <em>जॉब ऑफर्स</em> की संख्या को दर्शाता है, न कि 1,006 अलग-अलग छात्रों के चयन को।</p>
+    <p>PPO वे ऑफर होते हैं जो छात्रों को उनकी पिछली इंटर्नशिप के दौरान उत्कृष्ट प्रदर्शन के आधार पर कंपनियों द्वारा फाइनल प्लेसमेंट से पहले ही दे दिए जाते हैं।</p>
+
+    <h2>औसत और मीडियन सैलरी पैकेज</h2>
+    <p>द टाइम्स ऑफ इंडिया की रिपोर्ट के मुताबिक, अब तक के प्लेसमेंट में <strong>औसत वार्षिक पैकेज ₹27.60 लाख</strong> और <strong>मीडियन वार्षिक पैकेज ₹22 लाख</strong> दर्ज किया गया है।</p>
+    <p><em>नोट:</em> उपलब्ध रिपोर्ट में अब तक का सर्वोच्च पैकेज (Highest Package), ब्रांच-वार प्लेसमेंट आंकड़े, चयनित कुल छात्रों की अलग संख्या या कंपनी-वार सैलरी विवरण सार्वजनिक नहीं किया गया है।</p>
+
+    <h2>प्री-फाइनल ईयर छात्रों के लिए 503 पेड इंटर्नशिप ऑफर</h2>
+    <p>फुल-टाइम जॉब ऑफर्स के अलावा, प्री-फाइनल ईयर के छात्रों को अब तक <strong>503 पेड इंटर्नशिप ऑफर</strong> भी प्राप्त हुए हैं। ये 503 इंटर्नशिप ऑफर 1,006 फुल-टाइम प्लेसमेंट ऑफर्स से पूरी तरह अलग हैं और इन्हें कुल जॉब ऑफर्स में नहीं जोड़ा गया है।</p>
+
+    <h2>पिछले सत्र से तुलना और निदेशक की प्रतिक्रिया</h2>
+    <p>पिछले प्लेसमेंट सीजन की तुलना में इस वर्ष भर्ती की रफ्तार काफी तेज रही है। जहां पिछले सत्र में पांचवें दिन 1,000 ऑफर पूरे हुए थे, वहीं इस बार तीसरे दिन ही 1,006 ऑफर दर्ज कर लिए गए।</p>
+    <p>संस्थान के निदेशक <strong>प्रो. अमित पात्रा</strong> ने इस प्रदर्शन पर संतोष व्यक्त करते हुए इसे छात्रों की मेहनत और उद्योग जगत के साथ संस्थान के मजबूत संबंधों का परिणाम बताया।</p>
+
+    <h2>IIT-BHU प्लेसमेंट 2026-27: प्रमुख आंकड़े एक नजर में</h2>
+    <div style="overflow-x: auto; margin: 1.5rem 0;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+        <thead>
+          <tr style="background: var(--surface-container); text-align: left;">
+            <th style="padding: 0.75rem; border: 1px solid var(--outline-variant);">विवरण</th>
+            <th style="padding: 0.75rem; border: 1px solid var(--outline-variant);">आंकड़ा (4 दिसंबर 2026 तक)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">कुल फुल-टाइम जॉब ऑफर (PPO सहित)</td>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);"><strong>1,006</strong></td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">प्री-प्लेसमेंट ऑफर (PPO)</td>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);"><strong>307</strong></td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">तीसरे दिन के ऑफर</td>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);"><strong>249</strong> (28 कंपनियों द्वारा)</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">कुल शामिल कंपनी प्रोफाइल्स</td>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);"><strong>197</strong></td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">औसत वार्षिक पैकेज</td>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);"><strong>₹27.60 लाख</strong></td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">मीडियन वार्षिक पैकेज</td>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);"><strong>₹22 लाख</strong></td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">पेड इंटर्नशिप ऑफर (प्री-फाइनल ईयर)</td>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);"><strong>503</strong> (अलग से)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+    <h3>प्र. 1: IIT-BHU प्लेसमेंट 2026-27 में तीसरे दिन तक कितने जॉब ऑफर मिले?</h3>
+    <p>उ: तीसरे दिन तक कुल 1,006 फुल-टाइम जॉब ऑफर दर्ज किए गए, जिनमें 307 PPO शामिल हैं।</p>
+
+    <h3>प्र. 2: क्या 503 इंटर्नशिप ऑफर 1,006 जॉब ऑफर में शामिल हैं?</h3>
+    <p>उ: नहीं, प्री-फाइनल ईयर छात्रों को मिले 503 पेड इंटर्नशिप ऑफर 1,006 फुल-टाइम प्लेसमेंट ऑफर से अलग हैं।</p>
+
+    <h3>प्र. 3: अब तक का औसत और मीडियन पैकेज कितना है?</h3>
+    <p>उ: उपलब्ध रिपोर्ट के अनुसार औसत वार्षिक पैकेज ₹27.60 लाख और मीडियन वार्षिक पैकेज ₹22 लाख है।</p>
+
+    <div style="margin-top: 2rem; padding: 1.25rem; border-radius: 0.75rem; background: var(--surface-container); font-size: 0.875rem;">
+      <p style="margin: 0 0 0.5rem 0; font-weight: 700;">स्रोत एवं सत्यापन (Source Attribution):</p>
+      <ul style="margin: 0; padding-left: 1.25rem; line-height: 1.7;">
+        <li><a href="https://timesofindia.indiatimes.com/city/varanasi/iit-bhu-crosses-1000-placement-offers-in-record-three-days/articleshow/136454257.cms" target="_blank" rel="noopener noreferrer">The Times of India (4 Dec 2026): IIT-BHU crosses 1,000 placement offers in record three days</a></li>
+        <li><a href="https://timesofindia.indiatimes.com/city/varanasi/iit-bhu-placements-450-job-offers-in-first-two-days/articleshow/136432637.cms" target="_blank" rel="noopener noreferrer">The Times of India: IIT-BHU placements 450 job offers in first two days</a></li>
+        <li><a href="https://timesofindia.indiatimes.com/city/varanasi/iit-bhu-students-receive-495-job-offers-in-initial-phase-of-placement-season/articleshow/136388720.cms" target="_blank" rel="noopener noreferrer">The Times of India: IIT-BHU students receive 495 job offers in initial phase</a></li>
+      </ul>
+    </div>
+    `,
+  },
+  {
     slug: 'kashi-dev-deepawali-grand-celebration-2026',
     title: 'देव दीपावली पर काशी में क्या होगा खास? 11 लाख दीपों से जगमगाएंगे गंगा घाट',
     excerpt:
