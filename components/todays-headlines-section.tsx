@@ -98,7 +98,7 @@ export function TodaysHeadlinesSection({
             <h3 className="mt-3 text-[1.75rem] font-extrabold leading-[1.18] tracking-[-0.025em] text-on-bg">
               <Link
                 href={`/blog/${selectedPost.slug}`}
-                className="transition-colors hover:text-primary"
+                className="cursor-default text-inherit no-underline"
               >
                 {selectedPost.title}
               </Link>

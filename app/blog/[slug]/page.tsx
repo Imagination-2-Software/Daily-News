@@ -150,7 +150,9 @@ export default async function BlogPostPage({
             </p>
 
             <h1 className="fade-in stagger-1 mt-4 text-[2rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-on-bg md:text-[3.5rem]">
-              {post.title}
+              <Link href={`/blog/${post.slug}`} className="cursor-default text-inherit no-underline">
+                {post.title}
+              </Link>
             </h1>
 
             <p className="fade-in stagger-2 mt-5 max-w-3xl text-lg leading-relaxed text-on-surface-variant">
