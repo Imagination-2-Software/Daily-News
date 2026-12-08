@@ -489,33 +489,43 @@ async function getSupabase() {
   return createClient(cookieStore);
 }
 
+let cachedPosts: BlogPost[] | null = null;
+let cacheTimestamp = 0;
+const CACHE_TTL_MS = 60_000;
+
 export async function getAllPosts(): Promise<BlogPost[]> {
+  const now = Date.now();
+  if (cachedPosts && now - cacheTimestamp < CACHE_TTL_MS) {
+    return cachedPosts;
+  }
+
   const supabase = await getSupabase();
-  if (!supabase) return staticBlogPosts;
+  if (!supabase) {
+    cachedPosts = staticBlogPosts;
+    cacheTimestamp = now;
+    return staticBlogPosts;
+  }
   const { data, error } = await supabase
     .from('posts')
     .select('*')
     .eq('status', 'published')
     .order('created_at', { ascending: false });
-  if (error || !data) {
-    console.error('[blog-data] Supabase read failed, using static fallback:', error?.message);
+  if (error || !data || data.length === 0) {
+    if (error) {
+      console.error('[blog-data] Supabase read failed, using static fallback:', error.message);
+    }
+    cachedPosts = staticBlogPosts;
+    cacheTimestamp = now;
     return staticBlogPosts;
   }
-  if (data.length === 0) return staticBlogPosts;
-  return (data as PostRow[]).map(rowToPost);
+  cachedPosts = (data as PostRow[]).map(rowToPost);
+  cacheTimestamp = now;
+  return cachedPosts;
 }
 
 export async function getPost(slug: string): Promise<BlogPost | undefined> {
-  const supabase = await getSupabase();
-  if (!supabase) return staticBlogPosts.find((p) => p.slug === slug);
-  const { data, error } = await supabase
-    .from('posts')
-    .select('*')
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .maybeSingle();
-  if (error || !data) return staticBlogPosts.find((p) => p.slug === slug);
-  return rowToPost(data as PostRow);
+  const all = await getAllPosts();
+  return all.find((p) => p.slug === slug);
 }
 
 export async function getFeaturedPost(): Promise<BlogPost> {

@@ -1,11 +1,16 @@
 'use client';
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Search, Menu, X, CalendarDays, Rss } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { SearchCommand } from '@/components/search-command';
 import { useEffect, useState, Suspense } from 'react';
+
+const SearchCommand = dynamic(
+  () => import('@/components/search-command').then((m) => m.SearchCommand),
+  { ssr: false },
+);
 
 const navItems = [
   { label: 'Home', href: '/' },
@@ -240,7 +245,9 @@ function NavbarContent() {
         )}
       </header>
 
-      <SearchCommand open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchOpen && (
+        <SearchCommand open={searchOpen} onClose={() => setSearchOpen(false)} />
+      )}
     </>
   );
 }
