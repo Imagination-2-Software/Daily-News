@@ -47,6 +47,18 @@ export default async function Home() {
   const featured = feedPosts[0];
   const sideHeroPosts = feedPosts.slice(1, 4);
 
+  const prioritySlugs = [
+    'kashi-dev-deepawali-grand-celebration-2026',
+    'iit-bhu-placement-2026-1006-job-offers-three-days',
+    'pm-modi-varanasi-visit-december-23-2026',
+  ];
+  const headlinesPosts = [
+    ...prioritySlugs
+      .map((s) => all.find((p) => p.slug === s))
+      .filter((p): p is BlogPost => Boolean(p)),
+    ...all.filter((p) => !prioritySlugs.includes(p.slug)),
+  ];
+
   const jsonLd = siteJsonLd();
 
   const popularCategoryLinks = NEWS_CATEGORIES.map((c) => ({
@@ -152,8 +164,8 @@ export default async function Home() {
         {/* ===========================================================
             TODAY'S HEADLINES — Preserved existing section
             =========================================================== */}
-        {all.length > 0 && (
-          <TodaysHeadlinesSection initialMain={all[0]} posts={all} />
+        {headlinesPosts.length > 0 && (
+          <TodaysHeadlinesSection initialMain={headlinesPosts[0]} posts={headlinesPosts} />
         )}
 
         {/* ===========================================================
