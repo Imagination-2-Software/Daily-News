@@ -493,6 +493,18 @@ let cachedPosts: BlogPost[] | null = null;
 let cacheTimestamp = 0;
 const CACHE_TTL_MS = 60_000;
 
+function parsePostTimestamp(dateStr: string | undefined): number {
+  if (!dateStr) return 0;
+  const ts = Date.parse(dateStr);
+  return Number.isNaN(ts) ? 0 : ts;
+}
+
+function sortPostsDescending(posts: BlogPost[]): BlogPost[] {
+  return [...posts].sort(
+    (a, b) => parsePostTimestamp(b.date) - parsePostTimestamp(a.date),
+  );
+}
+
 export async function getAllPosts(): Promise<BlogPost[]> {
   const now = Date.now();
   if (cachedPosts && now - cacheTimestamp < CACHE_TTL_MS) {
@@ -501,9 +513,9 @@ export async function getAllPosts(): Promise<BlogPost[]> {
 
   const supabase = await getSupabase();
   if (!supabase) {
-    cachedPosts = staticBlogPosts;
+    cachedPosts = sortPostsDescending(staticBlogPosts);
     cacheTimestamp = now;
-    return staticBlogPosts;
+    return cachedPosts;
   }
   const { data, error } = await supabase
     .from('posts')
@@ -514,11 +526,11 @@ export async function getAllPosts(): Promise<BlogPost[]> {
     if (error) {
       console.error('[blog-data] Supabase read failed, using static fallback:', error.message);
     }
-    cachedPosts = staticBlogPosts;
+    cachedPosts = sortPostsDescending(staticBlogPosts);
     cacheTimestamp = now;
-    return staticBlogPosts;
+    return cachedPosts;
   }
-  cachedPosts = (data as PostRow[]).map(rowToPost);
+  cachedPosts = sortPostsDescending((data as PostRow[]).map(rowToPost));
   cacheTimestamp = now;
   return cachedPosts;
 }
