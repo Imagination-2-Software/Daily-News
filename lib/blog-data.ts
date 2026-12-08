@@ -31,6 +31,122 @@ function rowToPost(row: PostRow): BlogPost {
 
 export const staticBlogPosts: BlogPost[] = [
   {
+    slug: 'pm-modi-varanasi-visit-december-23-2026',
+    title: 'पीएम मोदी का 23 दिसंबर को प्रस्तावित वाराणसी दौरा, संपूर्णानंद विश्वविद्यालय में महिला सम्मेलन; गंजारी स्टेडियम के उद्घाटन की तैयारी',
+    excerpt:
+      'प्रधानमंत्री नरेंद्र मोदी के 23 दिसंबर को प्रस्तावित वाराणसी दौरे की तैयारी। संपूर्णानंद संस्कृत विश्वविद्यालय में नारी शक्ति वंदन कार्यक्रम, महिला संवाद और गंजारी स्टेडियम के संभावित उद्घाटन की पूरी जानकारी।',
+    category: 'Varanasi',
+    author: 'Banaras Bulletin Desk',
+    date: 'December 8, 2026',
+    readTime: 8,
+    coverImage: '/images/sampurnanand-university-varanasi.jpg',
+    tags: [
+      'PM Modi Varanasi Visit',
+      'PM Modi Varanasi Visit December 23',
+      'PM Modi Kashi Visit 2026',
+      'Narendra Modi Varanasi News',
+      'Sampurnanand Sanskrit University',
+      'Nari Shakti Vandan Varanasi',
+      'Ganjari Cricket Stadium Inauguration',
+      'Kashi Vishwanath Temple',
+      'Varanasi',
+      'Politics',
+    ],
+    content: `
+    <div class="news-stat-box">
+      <p style="margin: 0; font-weight: 700; font-size: 1.1rem; color: var(--primary);">मुख्य बिंदु (Key Highlights):</p>
+      <ul style="margin: 0.75rem 0 0 0; padding-left: 1.25rem; line-height: 1.8;">
+        <li><strong>प्रस्तावित तिथि:</strong> 23 दिसंबर 2026 (अंतिम PMO शेड्यूल जारी होना शेष)।</li>
+        <li><strong>मुख्य कार्यक्रम स्थल:</strong> संपूर्णानंद संस्कृत विश्वविद्यालय (चौकाघाट) में 'नारी शक्ति वंदन' महिला सम्मेलन प्रस्तावित।</li>
+        <li><strong>गंजारी अंतरराष्ट्रीय क्रिकेट स्टेडियम:</strong> उद्घाटन की तैयारी जारी, अंतिम तिथि की आधिकारिक पुष्टि प्रतीक्षित।</li>
+        <li><strong>काशी रोपवे व अन्य परियोजनाएं:</strong> कुछ रिपोर्ट्स में दिसंबर में लोकार्पण की संभावना, जबकि टाइम्स ऑफ इंडिया (7 दिसंबर) के अनुसार रोपवे जनवरी में संभावित।</li>
+      </ul>
+    </div>
+
+    <h2>1. प्रस्तावित 23 दिसंबर के दौरे की ताजा स्थिति</h2>
+    <p><strong>वाराणसी:</strong> प्रधानमंत्री नरेंद्र मोदी के अपने संसदीय क्षेत्र वाराणसी में <strong>23 दिसंबर 2026</strong> को प्रस्तावित दौरे को लेकर स्थानीय प्रशासन और राजनीतिक स्तर पर तैयारियां तेज हो गई हैं। विभिन्न मीडिया रिपोर्ट्स के अनुसार यह उनका 12 वर्षों में काशी का 56वां दौरा हो सकता है।</p>
+    <p>हालांकि, इस लेख के प्रकाशन तक प्रधानमंत्री कार्यालय (PMO) या पत्र सूचना कार्यालय (PIB) की ओर से 23 दिसंबर के दौरे का अंतिम और मिनट-दर-मिनट आधिकारिक कार्यक्रम जारी नहीं किया गया है। इसलिए अभी इसे <strong>प्रस्तावित दौरा</strong> माना जा रहा है।</p>
+
+    <figure>
+      <img src="/images/sampurnanand-university-varanasi.jpg" alt="संपूर्णानंद संस्कृत विश्वविद्यालय, वाराणसी का मुख्य द्वार" title="Sampurnanand Sanskrit University, Varanasi" loading="lazy" />
+      <figcaption>संपूर्णानंद संस्कृत विश्वविद्यालय, वाराणसी — जहां 23 दिसंबर को महिला सम्मेलन प्रस्तावित है। (फोटो: Wikimedia Commons)</figcaption>
+    </figure>
+
+    <h2>2. संपूर्णानंद संस्कृत विश्वविद्यालय में महिला सम्मेलन</h2>
+    <p>अमर उजाला, दैनिक जागरण और UNI India की रिपोर्ट्स के अनुसार, चौकाघाट स्थित <strong>संपूर्णानंद संस्कृत विश्वविद्यालय</strong> के मैदान में 'नारी शक्ति वंदन' कार्यक्रम के तहत विशाल महिला सम्मेलन आयोजित करने की तैयारी की जा रही है।</p>
+    <p>प्रशासनिक स्तर पर मैदान के निरीक्षण और मंच व्यवस्था से जुड़ी प्रारंभिक तैयारियां शुरू होने की बात सामने आई है, हालांकि विश्वविद्यालय या जिला प्रशासन की ओर से उपस्थित होने वाली महिलाओं की सटीक संख्या पर कोई आधिकारिक आंकड़ा जारी नहीं किया गया है।</p>
+
+    <h2>3. नारी शक्ति वंदन की पृष्ठभूमि और महिला संवाद</h2>
+    <p>संसद से पारित नारी शक्ति वंदन अधिनियम (महिला आरक्षण कानून) के बाद वाराणसी में महिलाओं के साथ यह बड़ा संवाद कार्यक्रम प्रस्तावित किया गया है। राजनीतिक विश्लेषकों और पार्टी सूत्रों के अनुसार, इस कार्यक्रम का उद्देश्य महिलाओं की राजनीतिक भागीदारी और सरकारी योजनाओं की पहुंच को रेखांकित करना है।</p>
+    <p>रिपोर्ट्स के मुताबिक, कार्यक्रम के दौरान प्रधानमंत्री के महिला प्रतिभागियों से संवाद करने की भी संभावना जताई जा रही है, हालांकि इसकी अंतिम रूपरेखा PMO के आधिकारिक शेड्यूल के बाद ही स्पष्ट होगी।</p>
+
+    <h2>4. गंजारी अंतरराष्ट्रीय क्रिकेट स्टेडियम: क्या 23 दिसंबर को होगा उद्घाटन?</h2>
+    <p>वाराणसी के रिंग रोड फेज-2 के पास गंजारी में लगभग 30 एकड़ से अधिक क्षेत्र में ₹450 करोड़ की अनुमानित लागत से भगवान शिव की थीम पर आधारित अंतरराष्ट्रीय क्रिकेट स्टेडियम तैयार किया गया है। इसमें त्रिशूल के आकार की फ्लडलाइट्स, अर्धचंद्राकार छत और घाटों जैसी सीढ़ीनुमा बैठक व्यवस्था शामिल है।</p>
+    <p>TV9 भारतवर्ष और अन्य रिपोर्ट्स में 23 दिसंबर को इसके उद्घाटन की तैयारी की बात कही गई है, लेकिन BCCI या PMO की ओर से उद्घाटन की अंतिम तिथि की औपचारिक पुष्टि अभी प्रतीक्षित है।</p>
+
+    <h2>5. काशी रोपवे: ताजा स्थिति और टाइमलाइन में अंतर</h2>
+    <p>वाराणसी कैंट रेलवे स्टेशन से गोदौलिया के बीच बन रहे देश के पहले शहरी पब्लिक ट्रांसपोर्ट <strong>काशी रोपवे</strong> के ट्रायल रन पूरे होने की खबरें हैं।</p>
+    <p><strong>रिपोर्ट्स में विरोधाभास:</strong> जहां कुछ मीडिया रिपोर्ट्स में रोपवे को 23 दिसंबर के संभावित लोकार्पण कार्यक्रम से जोड़कर देखा जा रहा है, वहीं <em>द टाइम्स ऑफ इंडिया</em> की 7 दिसंबर की रिपोर्ट के अनुसार काशी रोपवे परियोजना को <strong>जनवरी</strong> में संभावित लोकार्पण कार्यक्रम के हिस्से के रूप में रखा गया है। इसलिए अभी यह स्पष्ट नहीं है कि रोपवे का उद्घाटन 23 दिसंबर को होगा या जनवरी में।</p>
+
+    <h2>6. अन्य अस्पताल और विकास परियोजनाएं</h2>
+    <p>विभिन्न रिपोर्ट्स में निम्नलिखित परियोजनाओं का भी उल्लेख किया गया है, जिनकी स्थिति इस प्रकार है:</p>
+    <div style="overflow-x: auto; margin: 1.5rem 0;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+        <thead>
+          <tr style="background: var(--surface-container); text-align: left;">
+            <th style="padding: 0.75rem; border: 1px solid var(--outline-variant);">परियोजना / कार्यक्रम</th>
+            <th style="padding: 0.75rem; border: 1px solid var(--outline-variant);">वर्तमान स्थिति (उपलब्ध रिपोर्ट्स के अनुसार)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">नारी शक्ति वंदन महिला सम्मेलन (संपूर्णानंद विवि)</td>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">23 दिसंबर के लिए प्रस्तावित, PMO पुष्टि प्रतीक्षित</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">गंजारी अंतरराष्ट्रीय क्रिकेट स्टेडियम</td>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">उद्घाटन की तैयारी, अंतिम तिथि की पुष्टि प्रतीक्षित</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">काशी रोपवे परियोजना</td>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">TOI (7 दिसंबर) के अनुसार जनवरी में संभावित; दिसंबर पर स्पष्टता नहीं</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">सद्गुरु अस्पताल / मेदांता अस्पताल / रिंग रोड गंगा ब्रिज / दालमंडी चौड़ीकरण / टैबलेट-स्कूटी वितरण</td>
+            <td style="padding: 0.75rem; border: 1px solid var(--outline-variant);">संभावित सूची या प्रशासनिक समीक्षा के रूप में चर्चित; 23 दिसंबर के लिए आधिकारिक पुष्टि नहीं</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>7. जिला प्रशासन की तैयारियां और काशीवासियों के लिए जरूरी जानकारी</h2>
+    <p>जिला प्रशासन और पुलिस कमिश्नरेट द्वारा संभावित कार्यक्रम स्थलों के निरीक्षण की प्रक्रिया शुरू होने की जानकारी है। अभी तक किसी भी प्रकार की आधिकारिक ट्रैफिक एडवाइजरी, रूट डायवर्जन या सुरक्षा बलों की तैनाती के आंकड़े जारी नहीं किए गए हैं।</p>
+    <p>काशीवासियों को सलाह दी जाती है कि वे यात्रा या कार्यक्रम में शामिल होने से पहले केवल जिला प्रशासन, पुलिस कमिश्नरेट और PIB/PMO की आधिकारिक घोषणाओं पर ही भरोसा करें।</p>
+
+    <h2>8. अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+    <h3>प्र. 1: क्या पीएम मोदी का 23 दिसंबर का वाराणसी दौरा आधिकारिक रूप से कन्फर्म हो चुका है?</h3>
+    <p>उ: विभिन्न मीडिया रिपोर्ट्स में 23 दिसंबर 2026 को दौरा प्रस्तावित बताया गया है, लेकिन अभी PMO की ओर से अंतिम आधिकारिक शेड्यूल जारी होना बाकी है।</p>
+
+    <h3>प्र. 2: क्या काशी रोपवे का उद्घाटन 23 दिसंबर को होगा?</h3>
+    <p>उ: इस पर रिपोर्ट्स में अलग-अलग जानकारी है। टाइम्स ऑफ इंडिया की 7 दिसंबर की रिपोर्ट में इसे जनवरी में संभावित बताया गया है, इसलिए 23 दिसंबर को इसका लोकार्पण अभी कन्फर्म नहीं है।</p>
+
+    <h3>प्र. 3: महिला सम्मेलन कहां प्रस्तावित है?</h3>
+    <p>उ: यह सम्मेलन चौकाघाट स्थित संपूर्णानंद संस्कृत विश्वविद्यालय के मैदान में प्रस्तावित है।</p>
+
+    <div style="margin-top: 2rem; padding: 1.25rem; border-radius: 0.75rem; background: var(--surface-container); font-size: 0.875rem;">
+      <p style="margin: 0 0 0.5rem 0; font-weight: 700;">स्रोत एवं सत्यापन (Source Attribution):</p>
+      <p style="margin: 0 0 0.5rem 0;">यह रिपोर्ट निम्नलिखित समाचार संस्थानों की प्रकाशित खबरों के तुलनात्मक विश्लेषण पर आधारित है (अंतिम अपडेट: 8 दिसंबर 2026):</p>
+      <ul style="margin: 0; padding-left: 1.25rem; line-height: 1.7;">
+        <li><a href="https://www.amarujala.com/uttar-pradesh/varanasi/pm-modi-will-visit-varanasi-on-december-23-he-will-address-women-at-sampurnanand-for-assembly-election-2027-2026-12-08" target="_blank" rel="noopener noreferrer">Amar Ujala (8 Dec 2026)</a></li>
+        <li><a href="https://www.jagran.com/uttar-pradesh/varanasi-city-pm-modi-to-visit-varanasi-dec-23-after-nari-shakti-bill-pass-40461238.html" target="_blank" rel="noopener noreferrer">Dainik Jagran</a></li>
+        <li><a href="https://timesofindia.indiatimes.com/city/varanasi/kashi-braces-for-bjps-project-launch-blitz-by-pm-modi-ahead-of-2027-polls/amp_articleshow/136534298.cms" target="_blank" rel="noopener noreferrer">The Times of India (7 Dec 2026)</a></li>
+        <li><a href="https://www.tv9hindi.com/india/pm-modi-kashi-visit-23-december-ganjari-stadium-inauguration-ropeway-addresses-nari-shakti-3986530.html" target="_blank" rel="noopener noreferrer">TV9 Bharatvarsh</a></li>
+        <li><a href="https://www.uniindia.com/north-india/event-up-pm-visit/269956" target="_blank" rel="noopener noreferrer">UNI India</a></li>
+      </ul>
+    </div>
+    `,
+  },
+  {
     slug: 'iit-bhu-placement-2026-1006-job-offers-three-days',
     title: 'IIT-BHU में प्लेसमेंट का रिकॉर्ड, तीन दिनों में 1,000 से ज्यादा जॉब ऑफर',
     excerpt:
