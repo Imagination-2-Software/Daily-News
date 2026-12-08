@@ -52,7 +52,9 @@ export default async function CurationPage({
 }) {
   const { category } = await searchParams;
   const activeCategory = category ? decodeURIComponent(category) : null;
-  const allPosts = await getAllPosts();
+  const allPosts = (await getAllPosts()).filter(
+    (p) => p.slug !== 'pm-modi-varanasi-visit-december-23-2026',
+  );
 
   const filteredPosts = activeCategory
     ? allPosts.filter((p) => matchesCategory(p, activeCategory))

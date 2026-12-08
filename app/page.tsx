@@ -43,8 +43,9 @@ export const revalidate = 300;
 
 export default async function Home() {
   const all = await getAllPosts();
-  const featured = all[0];
-  const sideHeroPosts = all.slice(1, 4);
+  const feedPosts = all.filter((p) => p.slug !== 'pm-modi-varanasi-visit-december-23-2026');
+  const featured = feedPosts[0];
+  const sideHeroPosts = feedPosts.slice(1, 4);
 
   const jsonLd = siteJsonLd();
 
@@ -60,7 +61,7 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navbar />
-      <BreakingNewsTicker posts={all} />
+      <BreakingNewsTicker posts={feedPosts} />
 
       <main id="main">
         {/* ===========================================================
@@ -159,8 +160,8 @@ export default async function Home() {
             LATEST NEWS FEED + TRENDING & POPULAR SIDEBAR
             =========================================================== */}
         <LatestNewsFeed
-          posts={all}
-          trendingPosts={all.slice(0, 5)}
+          posts={feedPosts}
+          trendingPosts={feedPosts.slice(0, 5)}
           categories={popularCategoryLinks}
         />
 
@@ -170,7 +171,7 @@ export default async function Home() {
         <section className="px-6 pt-20" aria-label="Category News">
           <div className="mx-auto max-w-7xl space-y-14">
             {NEWS_CATEGORIES.map((cat) => {
-              const catPosts = all.filter((p) => matchCategory(p, cat.match)).slice(0, 3);
+              const catPosts = feedPosts.filter((p) => matchCategory(p, cat.match)).slice(0, 3);
               return (
                 <div key={cat.key}>
                   <div className="flex items-baseline justify-between border-b-2 border-[#101B3F]/15 pb-3">
