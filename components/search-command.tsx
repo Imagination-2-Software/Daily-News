@@ -120,10 +120,10 @@ export function SearchCommand({ open, onClose, onOpenChange }: Props) {
 
   const navigate = useCallback(
     (slug: string) => {
-      onClose();
+      close();
       router.push(`/blog/${slug}`);
     },
-    [onClose, router],
+    [close, router],
   );
 
   // Keyboard navigation within the modal.
