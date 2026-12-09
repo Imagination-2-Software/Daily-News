@@ -32,7 +32,7 @@ export function TodaysHeadlinesSection({
     return [...posts].sort((a, b) => {
       const ta = Date.parse(a.date);
       const tb = Date.parse(b.date);
-      return (Number.isNaN(ta) ? 0 : ta) - (Number.isNaN(tb) ? 0 : tb);
+      return (Number.isNaN(tb) ? 0 : tb) - (Number.isNaN(ta) ? 0 : ta);
     });
   }, [posts]);
   const [selectedPost, setSelectedPost] = useState<BlogPost>(sortedPosts[0] ?? initialMain);
