@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -28,7 +28,14 @@ export function TodaysHeadlinesSection({
   posts,
 }: TodaysHeadlinesSectionProps) {
   const router = useRouter();
-  const [selectedPost, setSelectedPost] = useState<BlogPost>(initialMain);
+  const sortedPosts = useMemo(() => {
+    return [...posts].sort((a, b) => {
+      const ta = Date.parse(a.date);
+      const tb = Date.parse(b.date);
+      return (Number.isNaN(ta) ? 0 : ta) - (Number.isNaN(tb) ? 0 : tb);
+    });
+  }, [posts]);
+  const [selectedPost, setSelectedPost] = useState<BlogPost>(sortedPosts[0] ?? initialMain);
 
   const fallbackImage =
     'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&h=800&fit=crop';
@@ -132,7 +139,7 @@ export function TodaysHeadlinesSection({
               <span className="text-[10px] text-primary font-semibold">Live updating</span>
             </div>
 
-            {posts.slice(0, 4).map((post) => {
+            {sortedPosts.slice(0, 4).map((post) => {
               const isSelected = post.slug === selectedPost.slug;
               return (
                 <div
@@ -197,7 +204,7 @@ export function TodaysHeadlinesSection({
           </div>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {posts.map((post) => {
+            {sortedPosts.map((post) => {
               const isSelected = post.slug === selectedPost.slug;
               return (
                 <article

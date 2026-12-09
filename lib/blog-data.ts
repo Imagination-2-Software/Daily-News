@@ -499,9 +499,9 @@ function parsePostTimestamp(dateStr: string | undefined): number {
   return Number.isNaN(ts) ? 0 : ts;
 }
 
-function sortPostsDescending(posts: BlogPost[]): BlogPost[] {
+function sortPostsAscending(posts: BlogPost[]): BlogPost[] {
   return [...posts].sort(
-    (a, b) => parsePostTimestamp(b.date) - parsePostTimestamp(a.date),
+    (a, b) => parsePostTimestamp(a.date) - parsePostTimestamp(b.date),
   );
 }
 
@@ -513,7 +513,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
 
   const supabase = await getSupabase();
   if (!supabase) {
-    cachedPosts = sortPostsDescending(staticBlogPosts);
+    cachedPosts = sortPostsAscending(staticBlogPosts);
     cacheTimestamp = now;
     return cachedPosts;
   }
@@ -521,16 +521,16 @@ export async function getAllPosts(): Promise<BlogPost[]> {
     .from('posts')
     .select('*')
     .eq('status', 'published')
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: true });
   if (error || !data || data.length === 0) {
     if (error) {
       console.error('[blog-data] Supabase read failed, using static fallback:', error.message);
     }
-    cachedPosts = sortPostsDescending(staticBlogPosts);
+    cachedPosts = sortPostsAscending(staticBlogPosts);
     cacheTimestamp = now;
     return cachedPosts;
   }
-  cachedPosts = sortPostsDescending((data as PostRow[]).map(rowToPost));
+  cachedPosts = sortPostsAscending((data as PostRow[]).map(rowToPost));
   cacheTimestamp = now;
   return cachedPosts;
 }
