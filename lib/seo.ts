@@ -18,16 +18,16 @@ import type { BlogPost } from '@/lib/blog-data';
 const FALLBACK_URL = 'http://localhost:3000';
 
 export const SITE = {
-  name: 'Banaras Bulletin',
-  hindiName: 'बनारस बुलेटिन',
-  tagline: 'Banaras Ki Har Baat.',
+  name: 'बनारस दर्पण (BANARAS DARPAN)',
+  hindiName: 'बनारस दर्पण',
+  tagline: 'बनारस की तस्वीर, हर खबर के साथ',
   description:
-    'Banaras Bulletin (बनारस बुलेटिन) — Banaras Ki Har Baat. Varanasi’s trusted newsroom covering local politics, education, crime, business, culture, religion, traffic, sports, and city updates.',
-  author: 'Banaras Bulletin Editorial',
+    'बनारस दर्पण (BANARAS DARPAN) — बनारस की तस्वीर, हर खबर के साथ। Varanasi’s trusted local news portal covering politics, education, crime, business, culture, religion, traffic, sports, and city updates.',
+  author: 'बनारस दर्पण डेस्क',
   locale: 'en_IN',
-  twitterHandle: '@banarasbulletin',
+  twitterHandle: '@banarasdarpan',
   logoPath: '/icon.svg',
-  rssTitle: 'Banaras Bulletin · Banaras Ki Har Baat.',
+  rssTitle: 'बनारस दर्पण · BANARAS DARPAN',
 } as const;
 
 export function siteUrl(): string {

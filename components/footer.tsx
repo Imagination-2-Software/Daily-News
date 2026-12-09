@@ -49,27 +49,27 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           {/* BRAND BLOCK */}
           <div className="md:col-span-5">
-            <Link href="/" className="inline-flex items-center gap-3" aria-label="Banaras Bulletin home">
+            <Link href="/" className="inline-flex items-center gap-3" aria-label="बनारस दर्पण home">
               <span
                 aria-hidden="true"
                 className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#0F172A] shadow-sm"
               >
                 <span className="text-[16px] font-black tracking-tighter text-white">
-                  BB
+                  BD
                 </span>
                 <span className="absolute inset-x-0 bottom-0 h-1 bg-[#DC2626]" />
               </span>
               <span className="flex flex-col leading-none">
                 <span className="text-[22px] font-black uppercase tracking-[-0.02em] text-[#0F172A] dark:text-white">
-                  BANARAS <span className="text-[#DC2626]">BULLETIN</span>
+                  बनारस <span className="text-[#DC2626]">दर्पण</span>
                 </span>
                 <span className="mt-1 text-[11px] font-semibold tracking-wide text-on-surface-muted">
-                  बनारस बुलेटिन · Banaras Ki Har Baat.
+                  BANARAS DARPAN · बनारस की तस्वीर, हर खबर के साथ
                 </span>
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-on-surface-variant">
-              Banaras Ki Har Baat. Varanasi&rsquo;s trusted digital newsroom covering local politics,
+              बनारस की तस्वीर, हर खबर के साथ। Varanasi&rsquo;s trusted digital newsroom covering local politics,
               education, crime, business, culture, religion, traffic, sports, and city updates.
             </p>
 
@@ -129,10 +129,10 @@ export function Footer() {
         {/* BOTTOM STRIP */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-outline-variant/40 pt-6 md:flex-row md:items-center">
           <p className="text-[11px] font-semibold tracking-wide text-on-surface-muted">
-            © 2026 Banaras Bulletin. All Rights Reserved.
+            © 2026 बनारस दर्पण (BANARAS DARPAN). All Rights Reserved.
           </p>
           <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-on-surface-muted">
-            बनारस बुलेटिन · Banaras Ki Har Baat.
+            बनारस की तस्वीर, हर खबर के साथ
           </p>
         </div>
       </div>

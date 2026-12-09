@@ -44,9 +44,9 @@ export const metadata: Metadata = {
   description: SITE.description,
   applicationName: SITE.name,
   keywords: [
-    'Banaras Bulletin',
-    'बनारस बुलेटिन',
-    'Banaras Ki Har Baat',
+    'बनारस दर्पण',
+    'BANARAS DARPAN',
+    'बनारस की तस्वीर, हर खबर के साथ',
     'Varanasi news',
     'Kashi news',
     'Varanasi politics',

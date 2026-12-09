@@ -245,10 +245,10 @@ export default async function Home() {
               <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:items-center">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E63946]">
-                    Banaras Bulletin · Daily Brief
+                    बनारस दर्पण (BANARAS DARPAN) · Daily Brief
                   </p>
                   <h2 className="mt-3 text-[1.75rem] font-extrabold leading-tight tracking-tight text-white md:text-[2.25rem]">
-                    Banaras Ki Har Baat — Straight to your inbox
+                    बनारस की तस्वीर, हर खबर के साथ — Straight to your inbox
                   </h2>
                   <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/80">
                     Get daily Varanasi city updates, politics, education, culture, and breaking

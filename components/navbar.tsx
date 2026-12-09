@@ -115,23 +115,23 @@ function NavbarContent() {
             <Link
               href="/"
               className="group flex items-center gap-3 focus:outline-none"
-              aria-label="Banaras Bulletin home"
+              aria-label="बनारस दर्पण home"
             >
               <span
                 aria-hidden="true"
                 className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white shadow-sm"
               >
                 <span className="text-[16px] font-black tracking-tighter text-[#101B3F]">
-                  BB
+                  BD
                 </span>
                 <span className="absolute inset-x-0 bottom-0 h-1.5 bg-[#E63946]" />
               </span>
               <span className="flex flex-col leading-none">
                 <span className="text-[18px] font-black tracking-[-0.02em] text-white sm:text-[20px]">
-                  BANARAS <span className="text-[#E63946]">BULLETIN</span>
+                  बनारस <span className="text-[#E63946]">दर्पण</span>
                 </span>
                 <span className="mt-0.5 text-[10px] font-medium tracking-wide text-white/80 sm:text-[11px]">
-                  बनारस बुलेटिन · Banaras Ki Har Baat.
+                  BANARAS DARPAN · बनारस की तस्वीर, हर खबर के साथ
                 </span>
               </span>
             </Link>

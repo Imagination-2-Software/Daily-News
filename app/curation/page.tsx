@@ -6,9 +6,9 @@ import { Footer } from '@/components/footer';
 import { getAllPosts, type BlogPost } from '@/lib/blog-data';
 
 export const metadata = {
-  title: 'News Categories | Banaras Bulletin',
+  title: 'News Categories | बनारस दर्पण (BANARAS DARPAN)',
   description:
-    'Browse Banaras Bulletin news by category: Varanasi, Politics, Crime, Education, Jobs, Business, Religion & Culture, Sports, and Entertainment.',
+    'Browse बनारस दर्पण (BANARAS DARPAN) news by category: Varanasi, Politics, Crime, Education, Jobs, Business, Religion & Culture, Sports, and Entertainment.',
 };
 
 export const revalidate = 300;
