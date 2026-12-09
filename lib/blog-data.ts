@@ -31,6 +31,74 @@ function rowToPost(row: PostRow): BlogPost {
 
 export const staticBlogPosts: BlogPost[] = [
   {
+    slug: 'amit-shah-varanasi-visit-december-15-2026',
+    title: 'वाराणसी में 15 दिसंबर को अमित शाह का दौरा, 5,506 शक्ति केंद्र संयोजकों के सम्मेलन को करेंगे संबोधित',
+    excerpt:
+      'अमित शाह 15 दिसंबर 2026 को वाराणसी के जगतपुर इंटर कॉलेज में भाजपा काशी क्षेत्र के 5,506 शक्ति केंद्र संयोजकों के सम्मेलन को संबोधित करेंगे। जानिए कार्यक्रम की पूरी जानकारी।',
+    category: 'Politics',
+    author: 'Banaras Bulletin Desk',
+    date: 'December 9, 2026',
+    readTime: 6,
+    coverImage: '/images/amit-shah.jpg',
+    tags: [
+      'Amit Shah Varanasi Visit',
+      'Amit Shah Varanasi Visit December 15',
+      'अमित शाह वाराणसी दौरा',
+      'Amit Shah Kashi Visit 2026',
+      '5506 Shakti Kendra Convenors',
+      'BJP Kashi Region Conference',
+      'Varanasi Political News',
+      'Varanasi',
+      'Politics',
+    ],
+    content: `
+    <div class="news-stat-box">
+      <p style="margin: 0; font-weight: 700; font-size: 1.1rem; color: var(--primary);">मुख्य बिंदु (Key Highlights):</p>
+      <ul style="margin: 0.75rem 0 0 0; padding-left: 1.25rem; line-height: 1.8;">
+        <li><strong>दौरे की तिथि:</strong> 15 दिसंबर 2026 (पहले 11 दिसंबर को प्रस्तावित था)।</li>
+        <li><strong>कार्यक्रम स्थल:</strong> जगतपुर इंटर कॉलेज, वाराणसी।</li>
+        <li><strong>सम्मेलन का दायरा:</strong> काशी क्षेत्र के 16 संगठनात्मक जिलों की 71 विधानसभा सीटों के 5,506 शक्ति केंद्र संयोजक।</li>
+        <li><strong>अन्य प्रतिभागी:</strong> 337 मंडलों के अध्यक्ष, महामंत्री, मंडल प्रभारी, जिलाध्यक्ष एवं वरिष्ठ पदाधिकारी।</li>
+      </ul>
+    </div>
+
+    <p>केंद्रीय गृह एवं सहकारिता मंत्री अमित शाह 15 दिसंबर 2026 को वाराणसी पहुंचेंगे। यहां वह भाजपा काशी क्षेत्र के शक्ति केंद्र संयोजकों के सम्मेलन को संबोधित करेंगे। यह सम्मेलन जगतपुर इंटर कॉलेज में आयोजित होगा। इसमें काशी क्षेत्र के 71 विधानसभा क्षेत्रों के 5,506 शक्ति केंद्र संयोजकों के शामिल होने की तैयारी है।</p>
+
+    <figure>
+      <img src="/images/amit-shah.jpg" alt="केंद्रीय गृह मंत्री अमित शाह का वाराणसी दौरा 15 दिसंबर 2026" title="Union Home Minister Amit Shah" loading="lazy" />
+      <figcaption>केंद्रीय गृह एवं सहकारिता मंत्री अमित शाह। (फाइल फोटो: Wikimedia Commons)</figcaption>
+    </figure>
+
+    <h2>कार्यक्रम की तारीख में क्यों हुआ बदलाव?</h2>
+    <p>पहले यह सम्मेलन 11 दिसंबर को आयोजित होना प्रस्तावित था। बाद में कार्यक्रम की तारीख बदलकर 15 दिसंबर कर दी गई। मीडिया रिपोर्टों के अनुसार, उत्तर प्रदेश विधानसभा के विशेष सत्र (11–12 दिसंबर) के कारण अमित शाह के उत्तर प्रदेश दौरे के कार्यक्रम में बदलाव किया गया।</p>
+
+    <h2>5,506 शक्ति केंद्र संयोजकों का होगा सम्मेलन</h2>
+    <p>सम्मेलन में भाजपा काशी क्षेत्र के 16 संगठनात्मक जिलों की 71 विधानसभा सीटों के 5,506 शक्ति केंद्र संयोजक शामिल होंगे। इनके अलावा 337 मंडलों के अध्यक्ष, महामंत्री और मंडल प्रभारी भी कार्यक्रम में भाग लेंगे। विधानसभा संयोजकों, जिलाध्यक्षों और जिला महामंत्रियों की भागीदारी भी प्रस्तावित है।</p>
+
+    <h2>16 जिलों में तैयारियों की जिम्मेदारी</h2>
+    <p>भाजपा काशी क्षेत्र के पदाधिकारियों को सभी 16 संगठनात्मक जिलों में तैयारियों की जिम्मेदारी सौंपी गई है। पदाधिकारी जिला और मंडल स्तर के कार्यकर्ताओं के साथ समन्वय करके सम्मेलन में सहभागिता सुनिश्चित करने की तैयारी कर रहे हैं।</p>
+
+    <h2>संगठनात्मक पदाधिकारियों के साथ अलग बैठक</h2>
+    <p>सम्मेलन के अतिरिक्त अमित शाह काशी क्षेत्र कार्यसमिति और वरिष्ठ संगठनात्मक पदाधिकारियों की अलग बैठक को भी संबोधित करेंगे। इसमें क्षेत्रीय कार्यसमिति के सदस्यों, 16 जिलों के जिलाध्यक्षों, जिला प्रभारियों, जिला महामंत्रियों और भाजपा के सातों मोर्चों के पदाधिकारियों के शामिल होने की जानकारी रिपोर्टों में दी गई है।</p>
+
+    <h2>2027 विधानसभा चुनाव की तैयारी से जुड़ा कार्यक्रम</h2>
+    <p>यह सम्मेलन उत्तर प्रदेश में 2027 के विधानसभा चुनाव से पहले भाजपा के संगठनात्मक कार्यक्रमों और बूथ स्तर की तैयारियों के संदर्भ में महत्वपूर्ण माना जा रहा है। बैठक में संगठनात्मक समन्वय, कार्यकर्ताओं की सक्रियता और चुनावी तैयारियों से जुड़े विषयों पर चर्चा होने की अपेक्षा है।</p>
+
+    <h2>निष्कर्ष</h2>
+    <p>15 दिसंबर को जगतपुर इंटर कॉलेज में होने वाला यह सम्मेलन भाजपा काशी क्षेत्र के संगठनात्मक कार्यक्रमों का प्रमुख हिस्सा होगा। इसमें 16 जिलों के पदाधिकारियों और शक्ति केंद्र संयोजकों की भागीदारी प्रस्तावित है।</p>
+
+    <div style="margin-top: 2rem; padding: 1.25rem; border-radius: 0.75rem; background: var(--surface-container); font-size: 0.875rem;">
+      <p style="margin: 0 0 0.5rem 0; font-weight: 700;">स्रोत एवं सत्यापन (Source Attribution):</p>
+      <ul style="margin: 0; padding-left: 1.25rem; line-height: 1.7;">
+        <li><a href="https://www.jagran.com/uttar-pradesh/varanasi-city-amit-shah-to-address-bjp-kashi-meet-in-varanasi-on-dec-15-40462283.html" target="_blank" rel="noopener noreferrer">Dainik Jagran: Amit Shah to address BJP Kashi meet in Varanasi on Dec 15</a></li>
+        <li><a href="https://www.amarujala.com/uttar-pradesh/varanasi/varanasi-date-for-amit-shah-event-changed-he-will-now-arrive-on-december-15-2026-12-08" target="_blank" rel="noopener noreferrer">Amar Ujala: Date for Amit Shah event changed, will arrive on December 15</a></li>
+        <li><a href="https://hindi.theprint.in/india/the-bjp-kashi-regions-shakti-kendra-coordinators-conference-will-now-be-held-on-december-15-with-amit-shah-attending-2/1074598/" target="_blank" rel="noopener noreferrer">ThePrint / PTI: BJP Kashi region's Shakti Kendra coordinators conference on Dec 15</a></li>
+        <li><a href="https://timesofindia.indiatimes.com/city/varanasi/spl-assembly-session-delays-shahs-3-city-up-tour-bjp-rejigs-meets/articleshow/136568986.cms" target="_blank" rel="noopener noreferrer">The Times of India: Special assembly session delays Shah's 3-city UP tour</a></li>
+      </ul>
+    </div>
+    `,
+  },
+  {
     slug: 'pm-modi-varanasi-visit-december-23-2026',
     title: 'पीएम मोदी 23 दिसंबर को आ सकते हैं वाराणसी, संपूर्णानंद विश्वविद्यालय में महिलाओं से करेंगे संवाद; कई परियोजनाओं के उद्घाटन की तैयारी',
     excerpt:
