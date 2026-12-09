@@ -107,9 +107,9 @@ function NavbarContent() {
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-outline-variant bg-white/95 backdrop-blur-md dark:bg-[#0B1120]/95">
+      <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-[#F7F9FC]/95 backdrop-blur-md shadow-xs dark:border-slate-800 dark:bg-[#0B1120]/95">
         {/* Top Utility & Brand Bar */}
-        <div className="border-b border-outline-variant/60 bg-gradient-to-r from-[#101B3F] via-[#152454] to-[#101B3F] text-white">
+        <div className="border-b border-[#E2E8F0]/80 bg-[#F7F9FC] text-[#202B45] dark:border-slate-800 dark:bg-[#0B1120] dark:text-white">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
             {/* Brand Logo */}
             <Link
@@ -119,28 +119,28 @@ function NavbarContent() {
             >
               <span
                 aria-hidden="true"
-                className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white shadow-sm"
+                className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#101D46] shadow-xs ring-1 ring-[#101D46]/15"
               >
-                <span className="text-[16px] font-black tracking-tighter text-[#101B3F]">
+                <span className="text-[16px] font-black tracking-tighter text-white">
                   BD
                 </span>
-                <span className="absolute inset-x-0 bottom-0 h-1.5 bg-[#E63946]" />
+                <span className="absolute inset-x-0 bottom-0 h-1.5 bg-[#B92338]" />
               </span>
               <span className="flex flex-col leading-none">
-                <span className="text-[18px] font-black tracking-[-0.02em] text-white sm:text-[20px]">
-                  बनारस <span className="text-[#E63946]">दर्पण</span>
+                <span className="text-[18px] font-black tracking-[-0.02em] text-[#101D46] dark:text-white sm:text-[20px]">
+                  बनारस <span className="text-[#B92338]">दर्पण</span>
                 </span>
-                <span className="mt-0.5 text-[10px] font-medium tracking-wide text-white/80 sm:text-[11px]">
+                <span className="mt-0.5 text-[10px] font-medium tracking-wide text-[#475569] dark:text-slate-300 sm:text-[11px]">
                   BANARAS DARPAN · बनारस की तस्वीर, हर खबर के साथ
                 </span>
               </span>
             </Link>
 
             {/* Right: Date, Search, RSS, Theme */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-2.5">
               {dateLabel && (
-                <div className="hidden items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90 md:inline-flex">
-                  <CalendarDays className="h-3.5 w-3.5 text-[#E63946]" aria-hidden="true" />
+                <div className="hidden items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#202B45] shadow-2xs dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 md:inline-flex">
+                  <CalendarDays className="h-3.5 w-3.5 text-[#B92338]" aria-hidden="true" />
                   <span>{dateLabel}</span>
                 </div>
               )}
@@ -149,21 +149,21 @@ function NavbarContent() {
                 aria-label="Open search"
                 onClick={() => setSearchOpen(true)}
                 title="Search (⌘K)"
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-white/10 px-3 text-xs font-medium text-white transition-colors hover:bg-white/20"
+                className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs font-semibold text-[#202B45] shadow-2xs transition-all hover:border-[#263F78]/40 hover:bg-[#F7F9FC] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
-                <Search className="h-4 w-4" aria-hidden="true" />
+                <Search className="h-4 w-4 text-[#263F78] dark:text-slate-200" aria-hidden="true" />
                 <span className="hidden sm:inline">Search</span>
               </button>
 
               <Link
                 href="/feed.xml"
                 aria-label="RSS Feed"
-                className="hidden h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white transition-colors hover:bg-white/20 sm:inline-flex"
+                className="hidden h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#202B45] shadow-2xs transition-all hover:border-[#B92338]/40 hover:text-[#B92338] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:inline-flex"
               >
                 <Rss className="h-4 w-4" aria-hidden="true" />
               </Link>
 
-              <div className="rounded-lg bg-white/10">
+              <div className="rounded-lg border border-[#E2E8F0] bg-white shadow-2xs dark:border-slate-700 dark:bg-slate-800">
                 <ThemeToggle />
               </div>
 
@@ -171,7 +171,7 @@ function NavbarContent() {
                 aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen((v) => !v)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white transition-colors hover:bg-white/20 lg:hidden"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#101D46] shadow-2xs transition-colors hover:bg-[#F7F9FC] dark:border-slate-700 dark:bg-slate-800 dark:text-white lg:hidden"
               >
                 {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
@@ -180,7 +180,13 @@ function NavbarContent() {
         </div>
 
         {/* Sticky Category Navigation Bar */}
-        <nav aria-label="Primary" className="hidden bg-white dark:bg-[#0F172A] lg:block">
+        <nav
+          aria-label="Primary"
+          className="hidden lg:block"
+          style={{
+            background: 'linear-gradient(100deg, #101D46 0%, #263F78 55%, #8D233F 100%)',
+          }}
+        >
           <div className="mx-auto flex max-w-7xl items-center justify-start xl:justify-center gap-1.5 overflow-x-auto px-6 py-2.5 no-scrollbar scroll-smooth">
             {navItems.map((item) => {
               const active = isActive(item.href);
@@ -199,8 +205,8 @@ function NavbarContent() {
                   }}
                   className={`shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-[13px] font-semibold transition-all duration-150 ${
                     active
-                      ? 'bg-[#101B3F] text-white shadow-xs dark:bg-[#E63946]'
-                      : 'text-[#1E293B] hover:bg-[#F7F8FC] hover:text-[#E63946] dark:text-slate-200 dark:hover:bg-slate-800'
+                      ? 'bg-gradient-to-r from-[#B92338] to-[#8D233F] text-white shadow-sm ring-1 ring-[#E7A64B]/50'
+                      : 'text-white/90 hover:bg-white/15 hover:text-[#E7A64B]'
                   }`}
                 >
                   {item.label}
